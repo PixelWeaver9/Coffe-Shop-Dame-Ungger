@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Mefa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Segoe UI, Tahoma, Geneva, Verdana, 'sans-serif';
+            background-image: url('https://kasflo.id/wp-content/uploads/2024/09/30-63.jpg');
+            min-height: 100vh;
+            color: #333;
+        }
+
+        
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: #6f4e37;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .form-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-section h2 {
+            color: #6f4e37;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+
+        .btn-edit {
+            background: #3498db;
+            color: white;
+            padding: 8px 16px;
+            font-size: 0.9em;
+        }
+
+        .btn-delete {
+            background: #e74c3c;
+            color: white;
+            padding: 8px 16px;
+            font-size: 0.9em;
+        }
+
+        .btn-cart {
+            background: #27ae60;
+            color: white;
+            padding: 8px 16px;
+            font-size: 0.9em;
+        }
+
+        .btn-edit:hover {
+            background: #2980b9;
+        }
+
+        .btn-delete:hover {
+            background: #c0392b;
+        }
+
+        .btn-cart:hover {
+            background: #229954;
+        }
+
+        .menu-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .menu-section h2 {
+            color: #6f4e37;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .filter-group {
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .filter-group select {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .menu-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-card-content {
+            padding: 20px;
+        }
+
+        .menu-card-content h3 {
+            color: #6f4e37;
+            margin-bottom: 8px;
+            font-size: 1.3em;
+        }
+
+        .menu-category {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+        }
+
+        .menu-price {
+            color: #27ae60;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .menu-description {
+            color: #666;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .menu-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Cart Section */
+        .cart-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 20px;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .cart-header h2 {
+            color: #6f4e37;
+            font-size: 1.8em;
+        }
+
+        .cart-badge {
+            background: #e74c3c;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .cart-items {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-info h4 {
+            color: #6f4e37;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .cart-item-qty {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qty-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+
+        .qty-btn:hover {
+            background: #5568d3;
+        }
+
+        .qty-display {
+            font-weight: bold;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .cart-remove {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85em;
+        }
+
+        .cart-remove:hover {
+            background: #c0392b;
+        }
+
+        .cart-summary {
+            border-top: 2px solid #eee;
+            padding-top: 20px;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .cart-total-label {
+            color: #555;
+            font-weight: 600;
+        }
+
+        .cart-total-amount {
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 1.4em;
+        }
+
+        .cart-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .cart-empty-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-section {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>☕ Coffee Shop Dame Ungger</h1>
+            <p>Kelola Menu Kopi & Ungke</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="form-section">
+            <h2 id="form-title">Tambah Menu Baru Ungke</h2>
+            <form id="menu-form">
+                <input type="hidden" id="item-id">
+                
+                <div class="form-group">
+                    <label for="name">Nama Menu</label>
+                    <input type="text" id="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Kategori</label>
+                    <select id="category" required>
+                        <option value="">Pilih Kategori</option>
+                        <option value="Coffee">Coffee</option>
+                        <option value="Non-Coffee">Non-Coffee</option>
+                        <option value="Pastry">Pastry</option>
+                        <option value="Dessert">Dessert</option>
+                        <option value="Snack">Snack</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="price">Harga (Rp)</label>
+                    <input type="number" id="price" min="0" step="1000" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Deskripsi</label>
+                    <textarea id="description" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="image-url">URL Gambar</label>
+                    <input type="url" id="image-url" placeholder="">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="submit-btn">Tambah Menu</button>
+                    <button type="button" class="btn btn-secondary" id="cancel-btn" style="display:none;">Batal</button>
+                </div>
+            </form>
+        </section>
+
+        <div class="main-content">
+            <section class="menu-section">
+                <h2>Daftar Menu</h2>
+                <div class="filter-group">
+                    <label for="filter-category">Filter:</label>
+                    <select id="filter-category">
+                        <option value="">Semua Kategori</option>
+                        <option value="Coffee">Coffee</option>
+                        <option value="Non-Coffee">Non-Coffee</option>
+                        <option value="Pastry">Pastry</option>
+                        <option value="Dessert">Dessert</option>
+                        <option value="Snack">Snack</option>
+                    </select>
+                </div>
+                <div id="menu-list" class="menu-grid"></div>
+            </section>
+
+            <aside class="cart-section">
+                <div class="cart-header">
+                    <h2>🛒 Keranjang</h2>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </div>
+                <div id="cart-items" class="cart-items"></div>
+                <div class="cart-summary" id="cart-summary" style="display:none;">
+                    <div class="cart-total">
+                        <span class="cart-total-label">Total:</span>
+                        <span class="cart-total-amount" id="cart-total">Rp 0</span>
+                    </div>
+                    <div class="cart-actions">
+                        <button class="btn btn-primary" onclick="checkout()">Checkout</button>
+                        <button class="btn btn-secondary" onclick="clearCart()">Kosongkan</button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Coffee Shop Dame Ungger</p>
+    </footer>
+
+    <script>
+        let currentEditId = null;
+        let cart = [];
+        let menuItems = [
+            {
+                id: 1,
+                name: 'Espresso',
+                category: 'Coffee',
+                price: 25000,
+                description: 'Strong and bold espresso shot',
+                image_url: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=400'
+            },
+            {
+                id: 2,
+                name: 'Cappuccino',
+                category: 'Coffee',
+                price: 35000,
+                description: 'Creamy cappuccino with foam art',
+                image_url: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400'
+            },
+            {
+                id: 3,
+                name: 'Latte',
+                category: 'Coffee',
+                price: 38000,
+                description: 'Smooth and creamy latte',
+                image_url: 'https://images.unsplash.com/photo-1561882468-9110e03e0f78?w=400'
+            },
+            {
+                id: 4,
+                name: 'Americano',
+                category: 'Coffee',
+                price: 30000,
+                description: 'Classic black coffee',
+                image_url: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400'
+            },
+            {
+                id: 5,
+                name: 'Croissant',
+                category: 'Pastry',
+                price: 28000,
+                description: 'Buttery flaky croissant',
+                image_url: 'https://asset.kompas.com/crops/V1O9DN1vRRROtbwx-35LxDe6g2A=/0x249:1300x1116/750x500/data/photo/2021/02/13/6027657f0ddb8.jpeg'
+            },
+            {
+                id: 6,
+                name: 'Cheesecake',
+                category: 'Dessert',
+                price: 42000,
+                description: 'Rich and creamy cheesecake',
+                image_url: 'https://rotienak.com/wp-content/uploads/2025/07/cheesecake-1-1024x597.jpg'
+            },
+            {
+                id: 7,
+                name: 'Coffee Assassino',
+                category: 'Coffee',
+                price: 100000,
+                description: 'Jika diminum akan membuat anda menjadi Assassin',
+                image_url: 'https://cms.disway.id/uploads/3660f4c3f245fc1274845942fd8273e1.jpg'
+            },
+            {
+                id: 8,
+                name: 'Tung Tung Sahur',
+                category: 'Pastry',
+                price: 150000,
+                description: 'Membantu anda dalam membangunkan orang',
+                image_url: 'https://playgama.com/cdn-cgi/imagedelivery/LN2S-4p3-GgZvEx3IPaKUA/502ede35-5930-49e4-3012-bdc247fd7600/enlarged'
+            }
+        ];
+
+        const menuForm = document.getElementById('menu-form');
+        const menuList = document.getElementById('menu-list');
+        const formTitle = document.getElementById('form-title');
+        const submitBtn = document.getElementById('submit-btn');
+        const cancelBtn = document.getElementById('cancel-btn');
+        const filterCategory = document.getElementById('filter-category');
+        const cartItems = document.getElementById('cart-items');
+        const cartBadge = document.getElementById('cart-badge');
+        const cartTotal = document.getElementById('cart-total');
+        const cartSummary = document.getElementById('cart-summary');
+
+        function loadMenuItems() {
+            const category = filterCategory.value;
+            let items = menuItems;
+            
+            if (category) {
+                items = menuItems.filter(item => item.category === category);
+            }
+            
+            displayMenuItems(items);
+        }
+
+        function displayMenuItems(items) {
+            if (items.length === 0) {
+                menuList.innerHTML = '<div class="empty-state"><h3>Tidak ada menu ditemukan</h3><p>Tambahkan menu baru untuk memulai</p></div>';
+                return;
+            }
+            
+            menuList.innerHTML = items.map(item => `
+                <div class="menu-card">
+                    <img src="${item.image_url || 'https://via.placeholder.com/400x300?text=No+Image'}" 
+                         alt="${item.name}"
+                         onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'">
+                    <div class="menu-card-content">
+                        <h3>${item.name}</h3>
+                        <span class="menu-category">${item.category}</span>
+                        <div class="menu-price">Rp ${formatPrice(item.price)}</div>
+                        <p class="menu-description">${item.description || 'Tidak ada deskripsi'}</p>
+                        <div class="menu-actions">
+                            <button class="btn btn-cart" onclick="addToCart(${item.id})">+ Keranjang</button>
+                            <button class="btn btn-edit" onclick="editItem(${item.id})">Edit</button>
+                            <button class="btn btn-delete" onclick="deleteItem(${item.id}, '${item.name}')">Hapus</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            const existingItem = cart.find(c => c.id === itemId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...item, quantity: 1 });
+            }
+            
+            updateCart();
+            alert(`${item.name} ditambahkan ke keranjang!`);
+        }
+
+        function updateCart() {
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Keranjang kosong</p></div>';
+                cartSummary.style.display = 'none';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <div class="cart-item-price">Rp ${formatPrice(item.price)}</div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div class="cart-item-qty">
+                                <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                                <span class="qty-display">${item.quantity}</span>
+                                <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                            </div>
+                            <button class="cart-remove" onclick="removeFromCart(${item.id})">✕</button>
+                        </div>
+                    </div>
+                `).join('');
+                cartSummary.style.display = 'block';
+            }
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            cartBadge.textContent = totalItems;
+            cartTotal.textContent = `Rp ${formatPrice(totalPrice)}`;
+        }
+
+        function updateQuantity(itemId, change) {
+            const item = cart.find(c => c.id === itemId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(itemId);
+                } else {
+                    updateCart();
+                }
+            }
+        }
+
+        function removeFromCart(itemId) {
+            cart = cart.filter(item => item.id !== itemId);
+            updateCart();
+        }
+
+        function clearCart() {
+            if (confirm('Kosongkan semua item di keranjang?')) {
+                cart = [];
+                updateCart();
+            }
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const orderDetails = cart.map(item => `${item.name} x${item.quantity}`).join('\n');
+            
+            alert(`Checkout berhasil!\n\n${orderDetails}\n\nTotal: Rp ${formatPrice(totalPrice)}`);
+            cart = [];
+            updateCart();
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                category: document.getElementById('category').value,
+                price: parseFloat(document.getElementById('price').value),
+                description: document.getElementById('description').value,
+                image_url: document.getElementById('image-url').value
+            };
+            
+            if (currentEditId) {
+                const index = menuItems.findIndex(item => item.id === currentEditId);
+                menuItems[index] = { ...menuItems[index], ...formData };
+                alert('Menu berhasil diupdate!');
+            } else {
+                const newId = Math.max(...menuItems.map(i => i.id), 0) + 1;
+                menuItems.push({ id: newId, ...formData });
+                alert('Menu berhasil ditambahkan!');
+            }
+            
+            resetForm();
+            loadMenuItems();
+        }
+
+        function editItem(id) {
+            const item = menuItems.find(i => i.id === id);
+            
+            if (item) {
+                currentEditId = id;
+                document.getElementById('item-id').value = id;
+                document.getElementById('name').value = item.name;
+                document.getElementById('category').value = item.category;
+                document.getElementById('price').value = item.price;
+                document.getElementById('description').value = item.description || '';
+                document.getElementById('image-url').value = item.image_url || '';
+                
+                formTitle.textContent = 'Edit Menu';
+                submitBtn.textContent = 'Update Menu';
+                cancelBtn.style.display = 'block';
+                
+                document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function deleteItem(id, name) {
+            if (!confirm(`Apakah Anda yakin ingin menghapus "${name}"?`)) {
+                return;
+            }
+            
+            menuItems = menuItems.filter(item => item.id !== id);
+            alert('Menu berhasil dihapus!');
+            loadMenuItems();
+        }
+
+        function resetForm() {
+            currentEditId = null;
+            menuForm.reset();
+            document.getElementById('item-id').value = '';
+            formTitle.textContent = 'Tambah Menu Baru';
+            submitBtn.textContent = 'Tambah Menu';
+            cancelBtn.style.display = 'none';
+        }
+
+        function formatPrice(price) {
+            return new Intl.NumberFormat('id-ID').format(price);
+        }
+
+        menuForm.addEventListener('submit', handleSubmit);
+        cancelBtn.addEventListener('click', resetForm);
+        filterCategory.addEventListener('change', loadMenuItems);
+
+        loadMenuItems();
+        updateCart();
+    </script>
+</body>
+</html>
